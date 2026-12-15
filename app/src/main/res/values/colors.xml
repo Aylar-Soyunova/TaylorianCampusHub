@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="campus_navy">#172554</color>
+    <color name="campus_blue">#2563EB</color>
+    <color name="campus_teal">#0F766E</color>
+    <color name="campus_ink">#172033</color>
+    <color name="campus_muted">#64748B</color>
+    <color name="campus_canvas">#F5F7FB</color>
+    <color name="campus_surface">#FFFFFFFF</color>
+    <color name="campus_border">#E2E8F0</color>
+    <color name="status_pending">#B45309</color>
+    <color name="status_accepted">#15803D</color>
+    <color name="status_rejected">#B91C1C</color>
 </resources>

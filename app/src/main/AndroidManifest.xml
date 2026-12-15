@@ -13,7 +13,7 @@
         android:label="Taylorian Campus Hub"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+        android:theme="@style/Theme.TaylorianCampusHub">
 
         <activity
             android:name=".MainActivity"

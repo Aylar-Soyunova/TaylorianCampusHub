@@ -1,9 +1,16 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.TaylorianCampusHub" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-    </style>
-
-    <style name="Theme.TaylorianCampusHub" parent="Base.Theme.TaylorianCampusHub" />
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Base.Theme.TaylorianCampusHub" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="colorPrimary">@color/campus_blue</item>
+    <item name="colorSecondary">@color/campus_teal</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:statusBarColor">@color/campus_canvas</item>
+    <item name="android:navigationBarColor">@color/campus_canvas</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+  <style name="Theme.TaylorianCampusHub" parent="Base.Theme.TaylorianCampusHub" />
+  <style name="Theme.TaylorianCampusHub.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="android:windowBackground">@drawable/bg_splash</item>
+    <item name="android:windowLightStatusBar">false</item>
+  </style>
 </resources>
