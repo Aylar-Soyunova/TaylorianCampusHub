@@ -4,5 +4,7 @@
         <TextView android:id="@+id/applicantCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Applicant name" android:textColor="@color/campus_navy" android:textSize="16sp" android:textStyle="bold" />
         <TextView android:id="@+id/applicantCardMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Resume PDF available" android:textColor="@color/campus_muted" android:textSize="13sp" />
         <include android:id="@+id/applicantCardStatus" layout="@layout/layout_status_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/applicantAccept" android:layout_width="match_parent" android:layout_height="44dp" android:text="Accept" android:textAllCaps="false" android:layout_marginTop="4dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/applicantReject" android:layout_width="match_parent" android:layout_height="44dp" android:text="Reject" android:textAllCaps="false" android:layout_marginTop="4dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

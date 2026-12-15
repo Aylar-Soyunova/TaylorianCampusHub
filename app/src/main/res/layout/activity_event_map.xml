@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Taylor's University Lakesite Campus"
-        android:textSize="20sp"
+        android:textSize="17sp"
         android:textStyle="bold" />
 
     <TextView
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="Acquiring GPS Signal..."
-        android:textSize="14sp" />
+        android:textSize="13sp" />
 
     <Button
         android:id="@+id/btnOpenMap"

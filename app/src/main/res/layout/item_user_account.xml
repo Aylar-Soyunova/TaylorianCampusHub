@@ -4,5 +4,7 @@
         <TextView android:id="@+id/userCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Campus user" android:textColor="@color/campus_navy" android:textSize="16sp" android:textStyle="bold" />
         <TextView android:id="@+id/userCardMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Student account" android:textColor="@color/campus_muted" android:textSize="13sp" />
         <include android:id="@+id/userCardStatus" layout="@layout/layout_status_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/userFreezeRow" android:layout_width="match_parent" android:layout_height="44dp" android:text="Freeze" android:textAllCaps="false" android:layout_marginTop="4dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/userBlockRow" android:layout_width="match_parent" android:layout_height="44dp" android:text="Block" android:textAllCaps="false" android:layout_marginTop="4dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

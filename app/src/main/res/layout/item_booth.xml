@@ -4,5 +4,7 @@
         <TextView android:id="@+id/boothCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Campus Food Booth" android:textColor="@color/campus_navy" android:textSize="16sp" android:textStyle="bold" />
         <TextView android:id="@+id/boothCardMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Career and Food Fest  |  Standard" android:textColor="@color/campus_muted" android:textSize="13sp" />
         <include android:id="@+id/boothCardStatus" layout="@layout/layout_status_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/boothApprove" android:layout_width="match_parent" android:layout_height="44dp" android:text="Approve" android:textAllCaps="false" android:layout_marginTop="4dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/boothReject" android:layout_width="match_parent" android:layout_height="44dp" android:text="Reject" android:textAllCaps="false" android:layout_marginTop="4dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

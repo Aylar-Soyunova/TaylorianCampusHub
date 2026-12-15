@@ -15,20 +15,36 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TaylorianCampusHub">
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+        <!-- Google sample AdMob application ID for emulator/debug use. Replace before publishing. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
+
+        <activity android:name=".features.ProfileActivity" android:exported="false" />
+        <activity android:name=".features.AuthActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- FIX: Full package path and exported=true -->
-        <activity
-            android:name="com.example.tayloriancampushub.features.EventMapActivity"
-            android:exported="true"
-            android:label="Campus Venue Location" />
-
+        <activity android:name=".features.PublicListingActivity" android:exported="false" />
+        <activity android:name=".features.EventDetailsActivity" android:exported="false" />
+        <activity android:name=".features.JobDetailsActivity" android:exported="false" />
+        <activity android:name=".features.ApplyJobActivity" android:exported="false" />
+        <activity android:name=".features.BoothApplicationActivity" android:exported="false" />
+        <activity android:name=".features.StudentActivity" android:exported="false" />
+        <activity android:name=".features.BoothOwnerDashboardActivity" android:exported="false" />
+        <activity android:name=".features.ManageJobListingActivity" android:exported="false" />
+        <activity android:name=".features.ManageJobApplicantsActivity" android:exported="false" />
+        <activity android:name=".features.OrganizerDashboardActivity" android:exported="false" />
+        <activity android:name=".features.CreateEventActivity" android:exported="false" />
+        <activity android:name=".features.BoothRentalReviewActivity" android:exported="false" />
+        <activity android:name=".features.AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".features.OrganizerAccountsActivity" android:exported="false" />
+        <activity android:name=".features.OrganizerAccountDetailsActivity" android:exported="false" />
+        <activity android:name=".features.CreateOrganizerAccountActivity" android:exported="false" />
+        <activity android:name=".features.ManageUserAccountsActivity" android:exported="false" />
+        <activity android:name=".features.EventMapActivity" android:exported="false" android:label="Campus Venue Location" />
     </application>
 </manifest>
