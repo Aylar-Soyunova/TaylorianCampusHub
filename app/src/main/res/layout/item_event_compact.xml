@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/eventCard" android:layout_width="280dp" android:layout_height="124dp" android:layout_marginEnd="10dp" app:cardCornerRadius="12dp" app:strokeColor="@color/campus_border" app:strokeWidth="1dp" app:cardElevation="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
+        <ImageView android:id="@+id/eventCardImage" android:layout_width="68dp" android:layout_height="68dp" android:scaleType="centerCrop" android:src="@drawable/ic_event_date" android:background="@color/campus_border" android:contentDescription="Event banner" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="8dp">
+            <TextView android:id="@+id/eventCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:text="Taylor's Food &amp; Culture Fest" android:textColor="@color/campus_ink" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/eventCardMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:ellipsize="end" android:text="18–20 Dec • Grand Hall" android:textColor="@color/campus_muted" android:textSize="11sp" />
+            <include android:id="@+id/eventCardStatus" layout="@layout/layout_status_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
