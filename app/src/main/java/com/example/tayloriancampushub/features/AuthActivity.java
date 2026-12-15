@@ -20,6 +20,10 @@ import com.example.tayloriancampushub.models.User;
 
 public class AuthActivity extends AppCompatActivity {
     public static final String EXTRA_REGISTER="register";
+    public static final String EXTRA_CONTINUE_ACTION="continue_action";
+    public static final String EXTRA_CONTINUE_ID="continue_id";
+    public static final String CONTINUE_APPLY_JOB="apply_job";
+    public static final String CONTINUE_APPLY_BOOTH="apply_booth";
     private boolean registerMode,passwordVisible;
     private DatabaseHelper db;
 
@@ -76,7 +80,37 @@ public class AuthActivity extends AppCompatActivity {
         findViewById(R.id.registerLogin).setOnClickListener(v->{registerMode=false;showScreen();});
     }
 
+    private boolean continuePendingApplication(String role) {
+        String action = getIntent().getStringExtra(EXTRA_CONTINUE_ACTION);
+        if (action == null) return false;
+        int itemId = getIntent().getIntExtra(EXTRA_CONTINUE_ID, -1);
+        if (itemId <= 0) {
+            Toast.makeText(this, "The application could not be resumed.", Toast.LENGTH_LONG).show();
+            return false;
+        }
+
+        Intent next = null;
+        if (CONTINUE_APPLY_JOB.equals(action)) {
+            if (SessionManager.sameRole(role, SessionManager.STUDENT)) {
+                next = new Intent(this, ApplyJobActivity.class);
+                next.putExtra(JobDetailsActivity.EXTRA_JOB_ID, itemId);
+            } else {
+                Toast.makeText(this, "Job applications require a student account.", Toast.LENGTH_LONG).show();
+            }
+        } else if (CONTINUE_APPLY_BOOTH.equals(action)) {
+            if (SessionManager.sameRole(role, SessionManager.STUDENT) || SessionManager.sameRole(role, SessionManager.OWNER)) {
+                next = new Intent(this, BoothApplicationActivity.class);
+                next.putExtra(BoothApplicationActivity.EXTRA_EVENT_ID, itemId);
+            }
+        }
+
+        if (next == null) return false;
+        startActivity(next);
+        finish();
+        return true;
+    }
     private void route(String role){
+        if (continuePendingApplication(role)) return;
         Class<?> target;
         if(SessionManager.sameRole(role,SessionManager.STUDENT))target=MainActivity.class;
         else if(SessionManager.sameRole(role,SessionManager.OWNER))target=BoothOwnerDashboardActivity.class;
