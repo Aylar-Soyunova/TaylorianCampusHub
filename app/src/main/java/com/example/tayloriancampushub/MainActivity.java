@@ -59,9 +59,9 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
         findViewById(R.id.homeAccountButton).setOnClickListener(v -> {
             startActivity(new Intent(this, SessionManager.isLoggedIn(this) ? ProfileActivity.class : AuthActivity.class));
         });
-        findViewById(R.id.discoverEvents).setOnClickListener(v -> scrollTo(R.id.eventsSection));
-        findViewById(R.id.discoverBooths).setOnClickListener(v -> scrollTo(R.id.boothsSection));
-        findViewById(R.id.discoverJobs).setOnClickListener(v -> scrollTo(R.id.jobsSection));
+        findViewById(R.id.discoverEvents).setOnClickListener(v -> openPublicListing(PublicListingActivity.EVENTS));
+        findViewById(R.id.discoverBooths).setOnClickListener(v -> openPublicListing(PublicListingActivity.BOOTHS));
+        findViewById(R.id.discoverJobs).setOnClickListener(v -> openPublicListing(PublicListingActivity.JOBS));
         findViewById(R.id.seeAllEvents).setOnClickListener(v -> openPublicListing(PublicListingActivity.EVENTS));
         findViewById(R.id.seeAllBooths).setOnClickListener(v -> openPublicListing(PublicListingActivity.BOOTHS));
         findViewById(R.id.seeAllJobs).setOnClickListener(v -> openPublicListing(PublicListingActivity.JOBS));
