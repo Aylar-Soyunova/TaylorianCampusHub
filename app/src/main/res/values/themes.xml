@@ -3,7 +3,7 @@
   <style name="Base.Theme.TaylorianCampusHub" parent="Theme.Material3.DayNight.NoActionBar">
     <item name="colorPrimary">@color/campus_blue</item>
     <item name="colorSecondary">@color/campus_teal</item>
-    <item name="android:fontFamily">sans</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:statusBarColor">@color/campus_canvas</item>
     <item name="android:navigationBarColor">@color/campus_canvas</item>
     <item name="android:windowLightStatusBar">true</item>

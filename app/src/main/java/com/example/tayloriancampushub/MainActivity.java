@@ -16,7 +16,7 @@ import com.example.tayloriancampushub.models.Event;
 
 import java.util.ArrayList;
 
-public class MainActivity extends AppCompatActivity {
+public class git remote -vMainActivity extends AppCompatActivity {
 
     private DatabaseHelper dbHelper;
     private RecyclerView recyclerViewEvents;
