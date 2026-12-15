@@ -6,6 +6,8 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.example.tayloriancampushub.R;
 import com.example.tayloriancampushub.SessionManager;
@@ -42,6 +44,17 @@ public abstract class ScreenActivity extends AppCompatActivity {
         shell.addView(screen, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         super.setContentView(shell);
+        applyStatusBarInset(shell);
+    }
+
+    private void applyStatusBarInset(View root) {
+        final int baseTop = root.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            int topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            view.setPadding(view.getPaddingLeft(), baseTop + topInset, view.getPaddingRight(), view.getPaddingBottom());
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
     }
 
     private int dp(int value) {

@@ -10,6 +10,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import android.view.View;
 import com.google.android.material.textfield.TextInputEditText;
 
 import com.example.tayloriancampushub.MainActivity;
@@ -37,6 +40,14 @@ public class AuthActivity extends AppCompatActivity {
 
     private void showScreen(){
         setContentView(registerMode?R.layout.activity_register:R.layout.activity_login);
+        View root = findViewById(registerMode ? R.id.root_activity_register : R.id.root_activity_login);
+        final int baseTop = root.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            int topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            view.setPadding(view.getPaddingLeft(), baseTop + topInset, view.getPaddingRight(), view.getPaddingBottom());
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
         if(registerMode) bindRegistration(); else bindLogin();
     }
 

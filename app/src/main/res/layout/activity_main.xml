@@ -8,7 +8,7 @@
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Taylor's University" android:textColor="@color/campus_ink" android:textSize="11sp" android:textStyle="bold" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Taylorian Campus Hub" android:textColor="@color/campus_navy" android:textSize="16sp" android:textStyle="bold" />
                 </LinearLayout>
-                <com.google.android.material.button.MaterialButton android:id="@+id/homeAccountButton" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Sign in" android:textAllCaps="false" android:textSize="12sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/homeAccountButton" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="64dp" android:text="Sign in" android:textAllCaps="false" android:textSize="12sp" />
             </LinearLayout>
             <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="Search events, booths or jobs" app:boxBackgroundMode="outline" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/discoverSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:singleLine="true" android:textSize="14sp" />
