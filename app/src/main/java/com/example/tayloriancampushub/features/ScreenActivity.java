@@ -21,6 +21,7 @@ public abstract class ScreenActivity extends AppCompatActivity {
         if (this instanceof AdminDashboardActivity || this instanceof OrganizerDashboardActivity ||
                 this instanceof BoothOwnerDashboardActivity || this instanceof StudentActivity) {
             super.setContentView(screen);
+            applyStatusBarInset(screen);
             return;
         }
         LinearLayout shell = new LinearLayout(this);
