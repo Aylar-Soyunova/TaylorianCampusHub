@@ -20,7 +20,7 @@ import java.util.List;
 /** Existing five-table database with additive, record-preserving schema upgrades. */
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "TaylorianCampusHub.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     public DatabaseHelper(@Nullable Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -47,6 +47,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "application_id INTEGER PRIMARY KEY AUTOINCREMENT, job_id INTEGER, student_id INTEGER, student_name TEXT, " +
                 "contact_number TEXT, application_status TEXT NOT NULL DEFAULT 'Pending', course TEXT, " +
                 "is_taylor_student INTEGER NOT NULL DEFAULT 0, resume_uri TEXT)");
+        seedDemoAdmin(db);
     }
 
     @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
@@ -68,8 +69,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             addColumnIfMissing(db, "JobApplications", "is_taylor_student", "INTEGER NOT NULL DEFAULT 0");
             addColumnIfMissing(db, "JobApplications", "resume_uri", "TEXT");
         }
+        if (oldVersion < 3) seedDemoAdmin(db);
     }
 
+    private static void seedDemoAdmin(SQLiteDatabase db) {
+        try (Cursor c = db.rawQuery("SELECT 1 FROM Users WHERE email = ? COLLATE NOCASE LIMIT 1", new String[]{"admin@campushub.example.com"})) {
+            if (c.moveToFirst()) return;
+        }
+        ContentValues admin = new ContentValues();
+        admin.put("full_name", "Campus Hub Admin");
+        admin.put("email", "admin@campushub.example.com");
+        admin.put("password_hash", PasswordHasher.hash("CampusAdmin#2026"));
+        admin.put("role", "Admin");
+        admin.put("account_status", "Active");
+        db.insert("Users", null, admin);
+    }
     private static void addColumnIfMissing(SQLiteDatabase db, String table, String column, String definition) {
         try (Cursor c = db.rawQuery("PRAGMA table_info(" + table + ")", null)) {
             int name = c.getColumnIndex("name");
