@@ -78,3 +78,4 @@ public class ManageUserAccountsActivity extends ScreenActivity {
         else toast("Could not update account status.");
     }
 }
+

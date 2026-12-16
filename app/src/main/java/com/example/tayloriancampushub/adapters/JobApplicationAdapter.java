@@ -11,3 +11,5 @@ public class JobApplicationAdapter extends RecyclerView.Adapter<JobApplicationAd
  @Override public int getItemCount(){return data.size();}
  static class Holder extends RecyclerView.ViewHolder{TextView title,meta,status;Holder(View v){super(v);title=v.findViewById(R.id.applicationCardTitle);meta=v.findViewById(R.id.applicationCardMeta);status=v.findViewById(R.id.applicationCardStatus);}}
 }
+
+

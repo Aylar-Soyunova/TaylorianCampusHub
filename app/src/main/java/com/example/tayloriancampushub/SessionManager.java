@@ -7,6 +7,7 @@ import android.widget.Toast;
 
 import com.example.tayloriancampushub.models.User;
 import com.example.tayloriancampushub.features.AuthActivity;
+import com.example.tayloriancampushub.features.UiMessages;
 import com.example.tayloriancampushub.database.DatabaseHelper;
 
 import java.util.Locale;
@@ -28,8 +29,11 @@ public final class SessionManager {
         if(id>0){DatabaseHelper db=new DatabaseHelper(a);try{User current=db.getUserById(id);active=current!=null&&"Active".equalsIgnoreCase(current.getAccountStatus())&&sameRole(current.getRole(),role);}finally{db.close();}}
         if(active)for(String r:allowed)if(sameRole(r,role))return true;
         clear(a);
-        Toast.makeText(a,isLoggedIn(a)?"This account cannot access that screen.":"Please log in to continue.",Toast.LENGTH_SHORT).show();
+        UiMessages.showError(a,isLoggedIn(a)?"This account cannot access that screen.":"Please log in to continue.");
         Intent i=new Intent(a,AuthActivity.class);i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_NEW_TASK);a.startActivity(i);a.finish();return false;
     }
     public static boolean sameRole(String a,String b) { return a!=null&&b!=null&&a.trim().toLowerCase(Locale.ROOT).equals(b.trim().toLowerCase(Locale.ROOT)); }
 }
+
+
+

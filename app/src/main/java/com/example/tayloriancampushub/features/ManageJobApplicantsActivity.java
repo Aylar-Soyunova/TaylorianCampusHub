@@ -9,3 +9,5 @@ public class ManageJobApplicantsActivity extends ScreenActivity {
  private void showFilters(View v){PopupMenu p=new PopupMenu(this,v);for(String x:new String[]{"All","Pending","Accepted","Rejected"})p.getMenu().add(x);p.setOnMenuItemClickListener((MenuItem i)->{filter=i.getTitle().toString();filterRows();return true;});p.show();}
  private void change(JobApplication a,String status){if(db.setJobApplicationStatus(a.getApplicationId(),status,SessionManager.userId(this))){toast("Application "+status.toLowerCase()+".");load();}else toast("Could not update this application.");}
 }
+
+

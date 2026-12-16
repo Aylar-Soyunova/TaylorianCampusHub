@@ -71,3 +71,4 @@ public class BoothRentalReviewActivity extends ScreenActivity {
         else toast("Could not update the application.");
     }
 }
+

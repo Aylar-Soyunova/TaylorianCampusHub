@@ -47,3 +47,4 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.Holder> {
         }
     }
 }
+

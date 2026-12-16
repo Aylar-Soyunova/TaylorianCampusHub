@@ -36,3 +36,5 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.Holder> {
         Holder(View view) { super(view); title=view.findViewById(R.id.jobCardTitle); meta=view.findViewById(R.id.jobCardMeta); status=view.findViewById(R.id.jobCardStatus); }
     }
 }
+
+

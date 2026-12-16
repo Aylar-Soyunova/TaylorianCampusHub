@@ -11,3 +11,5 @@ public class AdminDashboardActivity extends ScreenActivity {
  private void changeStatus(User u,String status){if(u.getUserId()==SessionManager.userId(this)){toast("You cannot block your own active admin account.");return;}if(db.updateUserStatus(u.getUserId(),status)){toast("Account status updated.");onResume();}else toast("Could not update that account.");}
  private void openEvent(Event e){Intent i=new Intent(this,EventDetailsActivity.class);i.putExtra(EventDetailsActivity.EXTRA_EVENT_ID,e.getEventId());startActivity(i);}
 }
+
+

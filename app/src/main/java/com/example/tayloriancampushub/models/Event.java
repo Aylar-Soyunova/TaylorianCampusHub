@@ -11,3 +11,5 @@ public class Event {
     }
     public int getEventId(){return eventId;} public String getTitle(){return title;} public String getDescription(){return description;} public String getCategory(){return category;} public String getLocation(){return location;} public int getBoothCapacity(){return boothCapacity;} public int getOrganizerId(){return organizerId;} public String getStartDate(){return startDate;} public String getEndDate(){return endDate;} public String getStartTime(){return startTime;} public String getEndTime(){return endTime;} public String getStatus(){return status;} public boolean isApplicationOpen(){return applicationOpen;} public String getBannerUri(){return bannerUri;}
 }
+
+

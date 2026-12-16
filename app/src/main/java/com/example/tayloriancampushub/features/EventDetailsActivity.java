@@ -36,3 +36,5 @@ public class EventDetailsActivity extends ScreenActivity {
     private void setLeadingIcon(int id,int drawableId){TextView view=findViewById(id);android.graphics.drawable.Drawable icon=getDrawable(drawableId);if(icon!=null){icon=icon.mutate();icon.setTint(getColor(R.color.campus_blue));view.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,null,null,null);view.setCompoundDrawablePadding((int)(8*getResources().getDisplayMetrics().density));}}
     private static String join(String... values){StringBuilder b=new StringBuilder();for(String v:values)if(v!=null&&!v.trim().isEmpty()){if(b.length()>0)b.append("  |  ");b.append(v.trim());}return b.toString();}
 }
+
+

@@ -53,3 +53,5 @@ public class OrganizerAccountDetailsActivity extends ScreenActivity {
     }
     private void setText(int id,String value){TextView view=findViewById(id);if(view!=null)view.setText(value==null?"":value);}
 }
+
+

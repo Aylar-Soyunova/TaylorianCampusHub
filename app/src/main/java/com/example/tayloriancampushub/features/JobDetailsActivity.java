@@ -12,3 +12,5 @@ public class JobDetailsActivity extends ScreenActivity {
  }
  private void setText(int id,String s){TextView v=findViewById(id);if(v!=null)v.setText(s==null?"":s);}
 }
+
+

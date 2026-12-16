@@ -64,8 +64,10 @@ public abstract class ScreenActivity extends AppCompatActivity {
 
     @Override protected void onStart() { super.onStart(); if (db == null) db = new DatabaseHelper(this); }
     protected boolean allow(String... roles) { return SessionManager.requireRole(this, roles); }
-    protected void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_SHORT).show(); }
+    protected void toast(String message) { Toast toast = Toast.makeText(this, message, Toast.LENGTH_SHORT); toast.setGravity(android.view.Gravity.CENTER, 0, 0); toast.show(); }
     protected void open(Class<?> target) { startActivity(new Intent(this, target)); }
     protected void open(Class<?> target, String key, int value) { Intent i = new Intent(this, target); i.putExtra(key, value); startActivity(i); }
     protected void logout() { SessionManager.clear(this); Intent i = new Intent(this, AuthActivity.class); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); startActivity(i); finish(); }
 }
+
+

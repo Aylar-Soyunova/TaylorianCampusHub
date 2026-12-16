@@ -13,3 +13,5 @@ public class BoothApplicationAdapter extends RecyclerView.Adapter<BoothApplicati
  @Override public int getItemCount(){return data.size();}
  static class Holder extends RecyclerView.ViewHolder{TextView title,meta,status;MaterialButton approve,reject;Holder(View v){super(v);title=v.findViewById(R.id.boothCardTitle);meta=v.findViewById(R.id.boothCardMeta);status=v.findViewById(R.id.boothCardStatus);approve=v.findViewById(R.id.boothApprove);reject=v.findViewById(R.id.boothReject);}}
 }
+
+

@@ -10,3 +10,5 @@ public class StudentActivity extends ScreenActivity {
  @Override protected void onResume(){super.onResume();if(jobs!=null){jobs.submit(db.getJobApplicationsByStudent(SessionManager.userId(this)));booths.submit(db.getBoothApplicationsForUser(SessionManager.userId(this)));}}
  private void showFilter(View anchor){PopupMenu p=new PopupMenu(this,anchor);p.getMenu().add("All");p.getMenu().add("Job");p.getMenu().add("Booth");p.setOnMenuItemClickListener((MenuItem i)->{boolean job=!"Booth".contentEquals(i.getTitle()),booth=!"Job".contentEquals(i.getTitle());jobList.setVisibility(job?View.VISIBLE:View.GONE);boothList.setVisibility(booth?View.VISIBLE:View.GONE);return true;});p.show();}
 }
+
+

@@ -12,3 +12,5 @@ public class BoothOwnerDashboardActivity extends ScreenActivity {
  @Override protected void onResume(){super.onResume();if(booths!=null){booths.submit(db.getBoothApplicationsForUser(SessionManager.userId(this)));jobs.submit(db.getJobsByOwner(SessionManager.userId(this)));}}
  private void openApplicants(Job j){Intent i=new Intent(this,ManageJobApplicantsActivity.class);i.putExtra(ManageJobApplicantsActivity.EXTRA_JOB_ID,j.getJobId());startActivity(i);}
 }
+
+

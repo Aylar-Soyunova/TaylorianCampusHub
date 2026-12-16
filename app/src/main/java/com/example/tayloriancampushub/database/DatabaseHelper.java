@@ -219,3 +219,5 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static String get(Cursor c,String column) { int i=c.getColumnIndex(column);return i<0||c.isNull(i)?"":c.getString(i); }
     private static String safe(String s) { return s==null?"":s; }
 }
+
+

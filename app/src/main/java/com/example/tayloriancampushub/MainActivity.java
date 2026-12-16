@@ -41,6 +41,8 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state == null && Intent.ACTION_MAIN.equals(getIntent().getAction())
+                && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)) SessionManager.clear(this);
         setContentView(R.layout.activity_main);
         View root = findViewById(R.id.main);
         final int baseTop = root.getPaddingTop();
@@ -162,3 +164,5 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
         startActivity(intent);
     }
 }
+
+

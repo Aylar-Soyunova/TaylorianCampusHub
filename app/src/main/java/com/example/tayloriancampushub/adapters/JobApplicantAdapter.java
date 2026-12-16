@@ -8,3 +8,5 @@ public class JobApplicantAdapter extends RecyclerView.Adapter<JobApplicantAdapte
  @Override public void onBindViewHolder(@NonNull Holder h,int p){JobApplication a=rows.get(p);h.name.setText(a.getStudentName());h.meta.setText(a.getCourse()+"  |  "+a.getContact()+(a.getResumeUri().isEmpty()?"":"  |  Resume PDF attached"));StatusStyle.apply(h.status,a.getStatus());h.accept.setOnClickListener(v->listener.change(a,"Accepted"));h.reject.setOnClickListener(v->listener.change(a,"Rejected"));}
  @Override public int getItemCount(){return rows.size();}static class Holder extends RecyclerView.ViewHolder{TextView name,meta,status;MaterialButton accept,reject;Holder(View v){super(v);name=v.findViewById(R.id.applicantCardTitle);meta=v.findViewById(R.id.applicantCardMeta);status=v.findViewById(R.id.applicantCardStatus);accept=v.findViewById(R.id.applicantAccept);reject=v.findViewById(R.id.applicantReject);}}
 }
+
+
