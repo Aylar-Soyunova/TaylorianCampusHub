@@ -89,6 +89,7 @@ public class CreateEventActivity extends ScreenActivity {
                 .append(" to ").append(endTime.isEmpty() ? "—" : endTime).append("\n");
         append(text, "Location", val(R.id.createEventLocation));
         append(text, "Booth capacity", val(R.id.createEventBoothCapacity));
+        append(text, "Booth rental price (RM)", val(R.id.createEventBoothRentalPrice));
         append(text, "Booth sizes", val(R.id.createEventBoothSizes));
         append(text, "Rental settings", val(R.id.createEventRentalSettings));
         append(text, "Applications", val(R.id.createEventApplicationSettings));
@@ -127,6 +128,12 @@ public class CreateEventActivity extends ScreenActivity {
         } catch (NumberFormatException e) {
             UiMessages.showError(this, "Enter a booth capacity greater than zero."); return false;
         }
+        String rentalPrice = val(R.id.createEventBoothRentalPrice);
+        if (rentalPrice.isEmpty() && editing == null) { UiMessages.showError(this, "Enter the booth rental price (use 0 for free). "); return false; }
+        if (!rentalPrice.isEmpty()) {
+            try { if (Double.parseDouble(rentalPrice) < 0) throw new NumberFormatException(); }
+            catch (NumberFormatException e) { UiMessages.showError(this, "Enter a valid booth rental price or 0 for free."); return false; }
+        }
         return true;
     }
 
@@ -143,7 +150,8 @@ public class CreateEventActivity extends ScreenActivity {
         return new Event(editId, val(R.id.createEventTitle), val(R.id.createEventDescription),
                 val(R.id.createEventCategory), val(R.id.createEventLocation), capacity, organizer,
                 val(R.id.createEventStartDate), val(R.id.createEventEndDate), val(R.id.createEventStartTime),
-                val(R.id.createEventEndTime), status, open, bannerUri);
+                val(R.id.createEventEndTime), status, open, bannerUri,
+                val(R.id.createEventBoothRentalPrice).isEmpty() ? Double.NaN : Double.parseDouble(val(R.id.createEventBoothRentalPrice)));
     }
 
     private void populate(Event event) {
@@ -152,6 +160,7 @@ public class CreateEventActivity extends ScreenActivity {
         put(R.id.createEventEndDate, event.getEndDate()); put(R.id.createEventStartTime, event.getStartTime());
         put(R.id.createEventEndTime, event.getEndTime()); put(R.id.createEventLocation, event.getLocation());
         put(R.id.createEventBoothCapacity, String.valueOf(event.getBoothCapacity()));
+        if (event.hasBoothRentalPrice()) put(R.id.createEventBoothRentalPrice, String.valueOf(event.getBoothRentalPrice()));
         bannerUri = event.getBannerUri();
         if (bannerUri != null && !bannerUri.isEmpty()) ((TextView) findViewById(R.id.createEventBannerUpload)).setText("Banner selected");
     }

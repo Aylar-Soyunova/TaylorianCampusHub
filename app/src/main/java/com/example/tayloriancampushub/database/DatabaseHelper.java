@@ -20,7 +20,7 @@ import java.util.List;
 /** Existing five-table database with additive, record-preserving schema upgrades. */
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "TaylorianCampusHub.db";
-    private static final int DATABASE_VERSION = 5;
+    private static final int DATABASE_VERSION = 6;
 
     public DatabaseHelper(@Nullable Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -34,7 +34,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "event_id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, description TEXT, category TEXT, " +
                 "start_date TEXT, end_date TEXT, location TEXT, booth_capacity INTEGER, organizer_id INTEGER, " +
                 "start_time TEXT, end_time TEXT, banner_uri TEXT, status TEXT NOT NULL DEFAULT 'Published', " +
-                "application_open INTEGER NOT NULL DEFAULT 1)");
+                "application_open INTEGER NOT NULL DEFAULT 1, rental_price REAL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS Booth (" +
                 "booth_id INTEGER PRIMARY KEY AUTOINCREMENT, event_id INTEGER, applicant_id INTEGER, brand_name TEXT, " +
                 "category TEXT, booth_size TEXT, status TEXT NOT NULL DEFAULT 'Pending', applicant_type TEXT, " +
@@ -72,6 +72,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         if (oldVersion < 3) seedDemoAdmin(db);
         if (oldVersion < 4) removeLegacyDemoListings(db);
         if (oldVersion < 5) removeNamedDemoApplications(db);
+        if (oldVersion < 6) addColumnIfMissing(db, "Events", "rental_price", "REAL");
     }
 
     private static void removeLegacyDemoListings(SQLiteDatabase db) {
@@ -182,14 +183,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues v=new ContentValues(); v.put("title",e.getTitle());v.put("description",e.getDescription());v.put("category",e.getCategory());
         v.put("location",e.getLocation());v.put("booth_capacity",e.getBoothCapacity());v.put("organizer_id",e.getOrganizerId());
         v.put("start_date",e.getStartDate());v.put("end_date",e.getEndDate());v.put("start_time",e.getStartTime());v.put("end_time",e.getEndTime());
-        v.put("status",e.getStatus());v.put("application_open",e.isApplicationOpen()?1:0);v.put("banner_uri",e.getBannerUri());return v;
+        v.put("status",e.getStatus());v.put("application_open",e.isApplicationOpen()?1:0);v.put("banner_uri",e.getBannerUri());if(e.hasBoothRentalPrice())v.put("rental_price",e.getBoothRentalPrice());else v.putNull("rental_price");return v;
     }
     public ArrayList<Event> getAllEvents() { return queryEvents("SELECT * FROM Events ORDER BY event_id DESC",null); }
     public ArrayList<Event> getPublishedEvents() { return queryEvents("SELECT * FROM Events WHERE status='Published' ORDER BY event_id DESC",null); }
     public ArrayList<Event> getEventsByOrganizer(int id) { return queryEvents("SELECT * FROM Events WHERE organizer_id=? AND status!='Deleted' ORDER BY event_id DESC",new String[]{String.valueOf(id)}); }
     public Event getEventById(int id) { ArrayList<Event> rows=queryEvents("SELECT * FROM Events WHERE event_id=?",new String[]{String.valueOf(id)});return rows.isEmpty()?null:rows.get(0); }
     private ArrayList<Event> queryEvents(String sql,String[] args) {
-        ArrayList<Event> out=new ArrayList<>();try(Cursor c=getReadableDatabase().rawQuery(sql,args)){while(c.moveToNext())out.add(new Event(c.getInt(c.getColumnIndexOrThrow("event_id")),c.getString(c.getColumnIndexOrThrow("title")),c.getString(c.getColumnIndexOrThrow("description")),c.getString(c.getColumnIndexOrThrow("category")),c.getString(c.getColumnIndexOrThrow("location")),c.getInt(c.getColumnIndexOrThrow("booth_capacity")),c.getInt(c.getColumnIndexOrThrow("organizer_id")),c.getString(c.getColumnIndexOrThrow("start_date")),c.getString(c.getColumnIndexOrThrow("end_date")),c.getString(c.getColumnIndexOrThrow("start_time")),c.getString(c.getColumnIndexOrThrow("end_time")),c.getString(c.getColumnIndexOrThrow("status")),c.getInt(c.getColumnIndexOrThrow("application_open"))!=0,get(c,"banner_uri")));}return out;
+        ArrayList<Event> out=new ArrayList<>();try(Cursor c=getReadableDatabase().rawQuery(sql,args)){while(c.moveToNext())out.add(new Event(c.getInt(c.getColumnIndexOrThrow("event_id")),c.getString(c.getColumnIndexOrThrow("title")),c.getString(c.getColumnIndexOrThrow("description")),c.getString(c.getColumnIndexOrThrow("category")),c.getString(c.getColumnIndexOrThrow("location")),c.getInt(c.getColumnIndexOrThrow("booth_capacity")),c.getInt(c.getColumnIndexOrThrow("organizer_id")),c.getString(c.getColumnIndexOrThrow("start_date")),c.getString(c.getColumnIndexOrThrow("end_date")),c.getString(c.getColumnIndexOrThrow("start_time")),c.getString(c.getColumnIndexOrThrow("end_time")),c.getString(c.getColumnIndexOrThrow("status")),c.getInt(c.getColumnIndexOrThrow("application_open"))!=0,get(c,"banner_uri"),c.isNull(c.getColumnIndexOrThrow("rental_price"))?Double.NaN:c.getDouble(c.getColumnIndexOrThrow("rental_price"))));}return out;
     }
 
     // BOOTHS

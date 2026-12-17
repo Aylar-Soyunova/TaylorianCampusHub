@@ -3,7 +3,6 @@ package com.example.tayloriancampushub.features;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -48,17 +47,15 @@ public class BoothApplicationActivity extends ScreenActivity {
     }
 
     private void submit() {
-        RadioGroup type = findViewById(R.id.boothApplicantType);
         TextInputEditText brand = findViewById(R.id.boothBrandName), category = findViewById(R.id.boothCategory);
         TextInputEditText size = findViewById(R.id.boothSize), description = findViewById(R.id.boothDescription);
-        if (type.getCheckedRadioButtonId() == -1) { UiMessages.showError(this, "Select an application type."); return; }
         String brandName = value(brand), boothCategory = value(category), boothSize = value(size), boothDescription = value(description);
         if (brandName.isEmpty()) { UiMessages.showError(this, "Enter your booth or brand name"); return; }
         if (boothCategory.isEmpty()) { UiMessages.showError(this, "Enter a category"); return; }
         if (boothSize.isEmpty()) { UiMessages.showError(this, "Choose a booth size"); return; }
         if (boothDescription.isEmpty()) { UiMessages.showError(this, "Describe your booth"); return; }
-        String applicantType = type.getCheckedRadioButtonId() == R.id.boothTypeOwner ? SessionManager.OWNER : SessionManager.STUDENT;
-        if (!SessionManager.sameRole(applicantType, SessionManager.role(this))) { UiMessages.showError(this, "Select the account type you registered with."); return; }
+        String applicantType = SessionManager.role(this);
+        if (!SessionManager.sameRole(applicantType, SessionManager.STUDENT) && !SessionManager.sameRole(applicantType, SessionManager.OWNER)) { UiMessages.showError(this, "Your account cannot apply for a booth."); return; }
         long id = db.applyForBooth(event.getEventId(), SessionManager.userId(this), applicantType,
                 brandName, boothCategory, boothSize, boothDescription, file == null ? null : file.toString());
         if (id < 0) { UiMessages.showError(this, "Could not submit this booth application. Check that the event is still accepting applications and has space available."); return; }

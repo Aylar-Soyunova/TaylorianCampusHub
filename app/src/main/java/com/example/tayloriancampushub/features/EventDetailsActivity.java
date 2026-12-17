@@ -45,6 +45,9 @@ public class EventDetailsActivity extends ScreenActivity {
         setText(R.id.eventDescriptionText, event.getDescription());
         setText(R.id.eventCategoryText, "Category: " + event.getCategory());
         setText(R.id.eventBoothCapacityText, "Booth capacity: " + event.getBoothCapacity());
+        setText(R.id.eventBoothRentalPriceText, event.hasBoothRentalPrice()
+                ? String.format(java.util.Locale.ROOT, "Booth rental price: RM %.2f", event.getBoothRentalPrice())
+                : "Booth rental price: Not specified");
         setText(R.id.eventStatus, event.isApplicationOpen() ? "Applications open" : event.getStatus());
         User organiser = db.getUserById(event.getOrganizerId());
         setText(R.id.eventOrganizerText, "Organised by " + (organiser == null ? "the event organiser" : organiser.getFullName()));

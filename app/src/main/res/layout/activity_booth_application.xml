@@ -13,11 +13,6 @@
                     <TextView android:id="@+id/boothEventLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Location" android:textColor="@color/campus_ink" android:textSize="13sp" android:paddingTop="4dp" android:paddingBottom="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Application type" android:textColor="@color/campus_navy" android:textSize="14sp" android:textStyle="bold" android:fontFamily="sans" android:letterSpacing="0" android:paddingTop="4dp" android:paddingBottom="4dp" />
-            <RadioGroup android:id="@+id/boothApplicantType" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                <RadioButton android:id="@+id/boothTypeStudent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Student" />
-                <RadioButton android:id="@+id/boothTypeOwner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Booth Owner" />
-            </RadioGroup>
             <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Booth name / brand" app:boxBackgroundMode="outline" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/boothBrandName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Booth name / brand" android:inputType="textCapSentences" android:textSize="14sp" />
             </com.google.android.material.textfield.TextInputLayout>
