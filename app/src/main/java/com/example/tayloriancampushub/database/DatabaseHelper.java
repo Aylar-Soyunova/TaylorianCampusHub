@@ -20,7 +20,7 @@ import java.util.List;
 /** Existing five-table database with additive, record-preserving schema upgrades. */
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "TaylorianCampusHub.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
 
     public DatabaseHelper(@Nullable Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -71,6 +71,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         if (oldVersion < 3) seedDemoAdmin(db);
         if (oldVersion < 4) removeLegacyDemoListings(db);
+        if (oldVersion < 5) removeNamedDemoApplications(db);
     }
 
     private static void removeLegacyDemoListings(SQLiteDatabase db) {
@@ -85,7 +86,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.delete("Booth", eventMatch, args);
         db.delete("Events", "title=? AND description=? AND category=? AND location=? AND organizer_id=1", args);
     }
-    private static void seedDemoAdmin(SQLiteDatabase db) {
+    private static void removeNamedDemoApplications(SQLiteDatabase db) {
+        String eventMatch = "event_id IN (SELECT event_id FROM Events WHERE title=? COLLATE NOCASE OR title=? COLLATE NOCASE OR title=? COLLATE NOCASE)";
+        String[] names = {"Career & Food Fest", "Campus Food Fest", "Innovation Week"};
+        db.delete("JobApplications", "job_id IN (SELECT job_id FROM Jobs WHERE " + eventMatch + ")", names);
+        db.delete("Jobs", eventMatch, names);
+        db.delete("Booth", eventMatch, names);
+        db.delete("Events", "title=? COLLATE NOCASE OR title=? COLLATE NOCASE OR title=? COLLATE NOCASE", names);
+    }    private static void seedDemoAdmin(SQLiteDatabase db) {
         try (Cursor c = db.rawQuery("SELECT 1 FROM Users WHERE email = ? COLLATE NOCASE LIMIT 1", new String[]{"admin@campushub.example.com"})) {
             if (c.moveToFirst()) return;
         }
@@ -232,6 +240,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static String get(Cursor c,String column) { int i=c.getColumnIndex(column);return i<0||c.isNull(i)?"":c.getString(i); }
     private static String safe(String s) { return s==null?"":s; }
 }
+
+
 
 
 

@@ -9,3 +9,4 @@
         <include android:id="@+id/jobCardStatus" layout="@layout/layout_status_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
+

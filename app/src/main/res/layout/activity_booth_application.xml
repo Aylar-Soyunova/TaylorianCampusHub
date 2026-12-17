@@ -7,8 +7,10 @@
             <TextView android:id="@+id/subtitle_activity_booth_application" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Share your idea with the event organiser." android:textColor="@color/campus_muted" android:textSize="13sp" />
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="12dp" app:cardElevation="1dp" app:strokeColor="@color/campus_border" app:strokeWidth="1dp" app:cardBackgroundColor="@color/campus_surface">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Career &amp; Food Fest" android:textColor="@color/campus_navy" android:textSize="15sp" android:textStyle="bold" android:fontFamily="sans" android:letterSpacing="0" android:paddingTop="4dp" android:paddingBottom="4dp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="24 October  &#8226;  Grand Hall" android:textColor="@color/campus_ink" android:textSize="13sp" android:textStyle="normal" android:fontFamily="sans" android:letterSpacing="0" android:paddingTop="4dp" android:paddingBottom="4dp" />
+                    <TextView android:id="@+id/boothEventTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Event title" android:textColor="@color/campus_navy" android:textSize="15sp" android:textStyle="bold" android:paddingTop="4dp" android:paddingBottom="4dp" />
+                    <TextView android:id="@+id/boothEventDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Date range" android:textColor="@color/campus_ink" android:textSize="13sp" android:paddingTop="4dp" android:paddingBottom="4dp" />
+                    <TextView android:id="@+id/boothEventTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Time range" android:textColor="@color/campus_ink" android:textSize="13sp" android:paddingTop="4dp" android:paddingBottom="4dp" />
+                    <TextView android:id="@+id/boothEventLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Location" android:textColor="@color/campus_ink" android:textSize="13sp" android:paddingTop="4dp" android:paddingBottom="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Application type" android:textColor="@color/campus_navy" android:textSize="14sp" android:textStyle="bold" android:fontFamily="sans" android:letterSpacing="0" android:paddingTop="4dp" android:paddingBottom="4dp" />
@@ -35,3 +37,5 @@
     </androidx.core.widget.NestedScrollView>
     <View android:id="@+id/anchor_activity_booth_application" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
+
+

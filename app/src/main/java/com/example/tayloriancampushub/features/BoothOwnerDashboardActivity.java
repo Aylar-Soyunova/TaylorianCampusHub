@@ -49,7 +49,6 @@ public class BoothOwnerDashboardActivity extends ScreenActivity {
             startActivity(intent);
         });
         findViewById(R.id.navEvents).setOnClickListener(v -> openListing(PublicListingActivity.EVENTS));
-        findViewById(R.id.navActivity).setOnClickListener(v -> scrollTo(R.id.ownerBoothSection));
         findViewById(R.id.navProfile).setOnClickListener(v -> open(ProfileActivity.class));
         refreshData();
     }
@@ -111,5 +110,6 @@ public class BoothOwnerDashboardActivity extends ScreenActivity {
         startActivity(intent);
     }
 }
+
 
 
