@@ -10,6 +10,8 @@
     <color name="campus_canvas">#F5F7FB</color>
     <color name="campus_surface">#FFFFFFFF</color>
     <color name="campus_border">#E2E8F0</color>
+    <color name="campus_tile_event">#FFE0EAFF</color>
+    <color name="campus_tile_booth">#FFD7F2EE</color>
     <color name="status_pending">#B45309</color>
     <color name="status_accepted">#15803D</color>
     <color name="status_rejected">#B91C1C</color>
