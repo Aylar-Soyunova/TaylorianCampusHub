@@ -20,7 +20,7 @@ import java.util.List;
 /** Existing five-table database with additive, record-preserving schema upgrades. */
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "TaylorianCampusHub.db";
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
 
     public DatabaseHelper(@Nullable Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -70,8 +70,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             addColumnIfMissing(db, "JobApplications", "resume_uri", "TEXT");
         }
         if (oldVersion < 3) seedDemoAdmin(db);
+        if (oldVersion < 4) removeLegacyDemoListings(db);
     }
 
+    private static void removeLegacyDemoListings(SQLiteDatabase db) {
+        String title = "Taylor's Food and Culture Fest";
+        String description = "Campus event with student booths, activities and jobs.";
+        String category = "Campus Festival";
+        String location = "Grand Hall";
+        String eventMatch = "event_id IN (SELECT event_id FROM Events WHERE title=? AND description=? AND category=? AND location=? AND organizer_id=1)";
+        String[] args = {title, description, category, location};
+        db.delete("JobApplications", "job_id IN (SELECT job_id FROM Jobs WHERE " + eventMatch + ")", args);
+        db.delete("Jobs", eventMatch, args);
+        db.delete("Booth", eventMatch, args);
+        db.delete("Events", "title=? AND description=? AND category=? AND location=? AND organizer_id=1", args);
+    }
     private static void seedDemoAdmin(SQLiteDatabase db) {
         try (Cursor c = db.rawQuery("SELECT 1 FROM Users WHERE email = ? COLLATE NOCASE LIMIT 1", new String[]{"admin@campushub.example.com"})) {
             if (c.moveToFirst()) return;
@@ -219,5 +232,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static String get(Cursor c,String column) { int i=c.getColumnIndex(column);return i<0||c.isNull(i)?"":c.getString(i); }
     private static String safe(String s) { return s==null?"":s; }
 }
+
 
 

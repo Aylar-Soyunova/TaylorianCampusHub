@@ -12,13 +12,13 @@ import com.example.tayloriancampushub.R;
 import com.example.tayloriancampushub.SessionManager;
 import com.example.tayloriancampushub.adapters.UserAdapter;
 import com.example.tayloriancampushub.models.User;
-import com.google.android.material.button.MaterialButton;
+import android.widget.TextView;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class ManageUserAccountsActivity extends ScreenActivity {
     private UserAdapter adapter;
     private TextInputEditText search;
-    private MaterialButton roleButton, statusButton;
+    private TextView roleButton, statusButton;
     private View empty;
     private String role = "", status = "";
     @Override protected void onCreate(Bundle state) {
@@ -78,4 +78,5 @@ public class ManageUserAccountsActivity extends ScreenActivity {
         else toast("Could not update account status.");
     }
 }
+
 

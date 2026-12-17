@@ -28,7 +28,9 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.Holder> {
         StatusStyle.apply(h.status, user.getAccountStatus());
         boolean active = "Active".equalsIgnoreCase(user.getAccountStatus());
         boolean blocked = "Blocked".equalsIgnoreCase(user.getAccountStatus());
-        h.freeze.setText(active ? "Freeze" : "Reactivate");
+        boolean frozen = "Frozen".equalsIgnoreCase(user.getAccountStatus());
+        h.freeze.setText(blocked ? "Blocked" : active ? "Freeze" : frozen ? "Unfreeze" : "Activate");
+        h.freeze.setEnabled(!blocked);
         h.block.setText(blocked ? "Unblock" : "Block");
         h.freeze.setOnClickListener(v -> listener.action(user, active ? "Frozen" : "Active"));
         h.block.setOnClickListener(v -> listener.action(user, blocked ? "Active" : "Blocked"));
@@ -47,4 +49,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.Holder> {
         }
     }
 }
+
+
+
 

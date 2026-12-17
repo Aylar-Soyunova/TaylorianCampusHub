@@ -101,11 +101,6 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private void loadData() {
         allEvents = db.getPublishedEvents();
-        if (allEvents.isEmpty() && db.getAllEvents().isEmpty()) {
-            db.insertEvent(new Event(0, "Taylor's Food and Culture Fest",
-                    "Campus event with student booths, activities and jobs.", "Campus Festival", "Grand Hall", 24, 1));
-            allEvents = db.getPublishedEvents();
-        }
         allJobs = db.getAllOpenJobs();
         render(search == null || search.getText() == null ? "" : search.getText().toString());
     }
@@ -164,5 +159,6 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
         startActivity(intent);
     }
 }
+
 
 

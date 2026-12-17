@@ -13,13 +13,13 @@ import com.example.tayloriancampushub.R;
 import com.example.tayloriancampushub.SessionManager;
 import com.example.tayloriancampushub.adapters.OrganizerAccountAdapter;
 import com.example.tayloriancampushub.models.User;
-import com.google.android.material.button.MaterialButton;
+import android.widget.TextView;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class OrganizerAccountsActivity extends ScreenActivity {
     private OrganizerAccountAdapter adapter;
     private TextInputEditText search;
-    private MaterialButton filterButton;
+    private TextView filterButton;
     private View empty;
     private String status = "";
     @Override protected void onCreate(Bundle state) {
@@ -66,4 +66,5 @@ public class OrganizerAccountsActivity extends ScreenActivity {
         startActivity(intent);
     }
 }
+
 
