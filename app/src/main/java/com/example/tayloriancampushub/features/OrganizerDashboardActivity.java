@@ -45,7 +45,11 @@ public class OrganizerDashboardActivity extends ScreenActivity {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
         });
-        findViewById(R.id.navEvents).setOnClickListener(v -> scrollTo(R.id.organizerEventsRecycler));
+        findViewById(R.id.navEvents).setOnClickListener(v -> {
+            Intent intent = new Intent(this, PublicListingActivity.class);
+            intent.putExtra(PublicListingActivity.EXTRA_SECTION, PublicListingActivity.EVENTS);
+            startActivity(intent);
+        });
         findViewById(R.id.navProfile).setOnClickListener(v -> open(ProfileActivity.class));
         refreshLists();
     }
@@ -97,5 +101,6 @@ public class OrganizerDashboardActivity extends ScreenActivity {
         } else toast("Could not update this booth application.");
     }
 }
+
 
 
