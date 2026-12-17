@@ -60,8 +60,9 @@ public class AuthActivity extends AppCompatActivity {
             if(e.isEmpty()){UiMessages.showError(this, "Enter your email");return;}
             if(!Patterns.EMAIL_ADDRESS.matcher(e).matches()){UiMessages.showError(this, "Enter a valid email address");return;}
             if(p.isEmpty()){UiMessages.showError(this, "Enter your password");return;}
+            if(!db.isEmailRegistered(e)){UiMessages.showError(this,"No account found for this email. Tap Register to create one.");return;}
             User user=db.authenticateUser(e,p);
-            if(user==null){UiMessages.showError(this,"Email or password is incorrect, or the account is inactive.");return;}
+            if(user==null){UiMessages.showError(this,"Incorrect password, or this account is not active.");return;}
             SessionManager.save(this,user);route(user.getRole());
         });
         findViewById(R.id.loginRegister).setOnClickListener(v->{registerMode=true;showScreen();});

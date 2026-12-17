@@ -57,7 +57,8 @@ public class PublicListingActivity extends ScreenActivity {
                 }
                 rows = available;
             }
-            EventAdapter adapter = new EventAdapter(this::openEvent, R.layout.item_event_compact);
+            EventAdapter adapter = new EventAdapter(this::openEvent, R.layout.item_event_compact,
+                    booths ? EventAdapter.CardStyle.BOOTH : EventAdapter.CardStyle.EVENT);
             list.setAdapter(adapter);
             adapter.submit(rows);
             showEmpty(empty, list, rows.isEmpty(), booths

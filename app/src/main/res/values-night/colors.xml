@@ -1,5 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
   <color name="campus_navy">#FFE2E8F0</color><color name="campus_blue">#FF93C5FD</color><color name="campus_teal">#FF5EEAD4</color><color name="campus_ink">#FFE2E8F0</color><color name="campus_muted">#FF94A3B8</color><color name="campus_canvas">#FF0F172A</color><color name="campus_surface">#FF1E293B</color><color name="campus_border">#FF334155</color>
+  <color name="campus_tile_event">#FF1E3A8A</color>
+  <color name="campus_tile_booth">#FF134E4A</color>
   <color name="status_pending">#FFFBBF24</color><color name="status_accepted">#FF86EFAC</color><color name="status_rejected">#FFFCA5A5</color>
 </resources>

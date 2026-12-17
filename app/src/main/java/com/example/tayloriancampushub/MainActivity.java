@@ -41,8 +41,6 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        if (state == null && Intent.ACTION_MAIN.equals(getIntent().getAction())
-                && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)) SessionManager.clear(this);
         setContentView(R.layout.activity_main);
         View root = findViewById(R.id.main);
         final int baseTop = root.getPaddingTop();
@@ -62,7 +60,7 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
         boothList.setLayoutManager(new LinearLayoutManager(this));
         jobList.setLayoutManager(new LinearLayoutManager(this));
         events = new EventAdapter(this::openEvent, R.layout.item_event_compact);
-        booths = new EventAdapter(this::openEvent, R.layout.item_event_compact);
+        booths = new EventAdapter(this::openEvent, R.layout.item_event_compact, EventAdapter.CardStyle.BOOTH);
         jobs = new JobAdapter(this::openJob, R.layout.item_job_compact);
         eventList.setAdapter(events);
         boothList.setAdapter(booths);
