@@ -10,7 +10,6 @@
             <com.google.android.material.button.MaterialButton android:id="@+id/adminOrganiserAccounts" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:text="Organiser Accounts" android:textAllCaps="false" android:textSize="14sp" android:textColor="#FFFFFFFF" android:backgroundTint="@color/campus_blue" app:cornerRadius="12dp" />
             <com.google.android.material.button.MaterialButton android:id="@+id/adminUserAccounts" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:text="User Accounts" android:textAllCaps="false" android:textSize="14sp" android:textColor="#FFFFFFFF" android:backgroundTint="@color/campus_blue" app:cornerRadius="12dp" />
             <com.google.android.material.button.MaterialButton android:id="@+id/adminReviewBooths" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="Review booth applications" android:textAllCaps="false" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Quick Overview" android:textColor="@color/campus_navy" android:textSize="17sp" android:textStyle="bold" android:fontFamily="sans" android:letterSpacing="0" android:paddingTop="4dp" android:paddingBottom="4dp" />
             
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Events" android:textColor="@color/campus_navy" android:textSize="18sp" android:textStyle="bold" />
             <androidx.recyclerview.widget.RecyclerView android:id="@+id/adminEventsRecycler" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" android:clipToPadding="false" android:paddingBottom="8dp" />
@@ -20,3 +19,4 @@
     </androidx.core.widget.NestedScrollView>
     <View android:id="@+id/anchor_activity_admin_dashboard" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
+

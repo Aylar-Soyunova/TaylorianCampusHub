@@ -39,7 +39,6 @@ public class BoothOwnerDashboardActivity extends ScreenActivity {
 
         findViewById(R.id.ownerCreateJob).setOnClickListener(v -> createJob());
         findViewById(R.id.ownerBrowseBooths).setOnClickListener(v -> browseBooths());
-        findViewById(R.id.ownerViewBooth).setOnClickListener(v -> scrollTo(R.id.ownerBoothSection));
         findViewById(R.id.ownerOverviewBooths).setOnClickListener(v -> scrollTo(R.id.ownerBoothSection));
         findViewById(R.id.ownerOverviewJobs).setOnClickListener(v -> scrollTo(R.id.ownerJobSection));
         findViewById(R.id.ownerEditProfile).setOnClickListener(v -> open(ProfileActivity.class));
@@ -72,7 +71,7 @@ public class BoothOwnerDashboardActivity extends ScreenActivity {
         findViewById(R.id.ownerJobsRecycler).setVisibility(jobRows.isEmpty() ? View.GONE : View.VISIBLE);
         int applicants = 0;
         for (Job job : jobRows) applicants += db.getJobApplicationsByJob(job.getJobId(), userId).size();
-        ((TextView) findViewById(R.id.ownerNameText)).setText("Welcome, " + SessionManager.name(this) + " • Booth owner");
+        ((TextView) findViewById(R.id.ownerNameText)).setText("Booth owner account");
         ((TextView) findViewById(R.id.ownerOverviewText)).setText("Booth applications: " + boothRows.size()
                 + "  •  Job listings: " + jobRows.size() + "  •  Job applicants: " + applicants);
         ((TextView) findViewById(R.id.subtitle_activity_booth_owner_dashboard))
@@ -112,3 +111,5 @@ public class BoothOwnerDashboardActivity extends ScreenActivity {
         startActivity(intent);
     }
 }
+
+
